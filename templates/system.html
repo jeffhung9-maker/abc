@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>{{ name }}</title>
+<style>
+body{font-family:Arial,sans-serif;margin:24px;background:#f7f7f9;}
+table{width:100%;border-collapse:collapse;background:#fff;}
+th,td{border:1px solid #ddd;padding:8px;text-align:left;vertical-align:top;}
+th{background:#f0f2f5;}
+a{color:#0b57d0;text-decoration:none;}
+.card{background:#fff;padding:16px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:16px;}
+.flash{color:#0a7f2e;margin-bottom:12px;}
+.btn{padding:8px 12px;}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>{{ name }}</h1>
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="flash">{{ messages[0] }}</div>
+  {% endif %}
+{% endwith %}
+<form method="post" enctype="multipart/form-data">
+<input type="file" name="file">
+<button class="btn" type="submit">上傳 Excel</button>
+</form>
+<p><a href="/">返回首頁</a></p>
+</div>
+
+<div class="card">
+<h2>最新檔案</h2>
+<p>{{ latest_file or "目前沒有檔案" }}</p>
+{% if preview_html %}
+  {{ preview_html|safe }}
+{% else %}
+  <p>尚未上傳資料。</p>
+{% endif %}
+</div>
+
+<div class="card">
+<h2>歷史版本</h2>
+<ul>
+{% for f in files %}
+<li><a href="/download/{{ name }}/{{ f }}">{{ f }}</a></li>
+{% endfor %}
+</ul>
+</div>
+</body>
+</html>

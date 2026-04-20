@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>簡易帳權系統</title>
+<style>
+body{font-family:Arial,sans-serif;margin:24px;background:#f7f7f9;}
+table{width:100%;border-collapse:collapse;background:#fff;}
+th,td{border:1px solid #ddd;padding:8px;text-align:left;}
+th{background:#f0f2f5;}
+a{color:#0b57d0;text-decoration:none;}
+.card{background:#fff;padding:16px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>簡易帳號權限系統</h1>
+<p>20 個系統入口，點進去可上傳與查看最新 Excel。</p>
+<table>
+<tr><th>系統</th><th>版本數</th><th>最新檔案</th></tr>
+{% for s in systems %}
+<tr>
+<td><a href="/system/{{ s.name }}">{{ s.name }}</a></td>
+<td>{{ s.count }}</td>
+<td>{{ s.latest }}</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+</body>
+</html>
